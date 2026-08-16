@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header - Sticky -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>📋 TaskFlow</h1>
+            <span class="header-subtitle">Manage your tasks efficiently</span>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Add Task Form -->
+        <section class="add-task-section">
+            <div class="form-container">
+                <h2>Add New Task</h2>
+                <form id="addTaskForm" class="task-form">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input 
+                            type="text" 
+                            id="taskTitle" 
+                            placeholder="Enter task title..." 
+                            required
+                        >
+                        <div id="titleError" class="error-message" style="display: none;">
+                            Title cannot be empty
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDueDate">Due Date</label>
+                        <input 
+                            type="text" 
+                            id="taskDueDate" 
+                            placeholder="e.g., tomorrow, next friday"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskProject">Project</label>
+                        <select id="taskProject">
+                            <option value="">Select a project...</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quickAdd">Quick Add</label>
+                        <input 
+                            type="text" 
+                            id="quickAdd" 
+                            placeholder="Natural language description..."
+                        >
+                        <small>e.g., "Finish report next Friday, it's urgent"</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                    <button type="button" id="quickAddBtn" class="btn btn-secondary">Quick Add</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="task-list-section">
+            <h2>Your Tasks</h2>
+            <div id="taskList" class="task-list">
+                <!-- Tasks will be rendered here -->
+                <div class="loading-message">Loading tasks...</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
